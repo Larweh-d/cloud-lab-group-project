@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECH FAM Car Rental</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #f4f7fb; color: #1a1a2e; }
+
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes slideInLeft { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.04); } }
+  @keyframes float { 0%,100% { transform:translateY(0px); } 50% { transform:translateY(-8px); } }
+  @keyframes shimmer { 0% { background-position:-200% 0; } 100% { background-position:200% 0; } }
+  @keyframes navSlide { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0d2c5e 0%, #185fa5 60%, #3582dc 100%);
+    padding: 1.5rem 2rem 1rem;
+    animation: navSlide 0.6s ease both;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideInLeft 0.7s ease both;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #3582dc;
+    border: 2.5px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .logo-icon i { font-size: 22px; color: #fff; }
+  .logo-wrap h1 { font-size: 22px; font-weight: 600; color: #fff; letter-spacing: 1px; }
+  .logo-wrap p { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  nav { display: flex; gap: 8px; }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    transition: all 0.2s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, #e6f1fb 0%, #b5d4f4 40%, #e1f5ee 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s 0.2s both;
+  }
+  .hero-blob1 {
+    position: absolute; top: 20px; left: 40px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(53,130,220,0.12);
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-blob2 {
+    position: absolute; bottom: 20px; right: 60px;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(29,158,117,0.12);
+    animation: float 5s ease-in-out 1s infinite;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #3582dc; color: #fff;
+    font-size: 12px; padding: 4px 16px;
+    border-radius: 12px; margin-bottom: 16px;
+    animation: slideInLeft 0.8s 0.4s both;
+    letter-spacing: 0.5px;
+  }
+  .hero h2 {
+    font-size: 28px; font-weight: 600;
+    color: #0c447c; margin-bottom: 12px;
+    animation: fadeInUp 0.8s 0.5s both;
+  }
+  .hero > p {
+    font-size: 16px; color: #185fa5; margin-bottom: 2rem;
+    animation: fadeInUp 0.8s 0.6s both;
+  }
+  .hero-card-wrap {
+    background: linear-gradient(90deg, #185fa5, #3582dc, #1d9e75, #185fa5);
+    background-size: 200% 100%;
+    border-radius: 16px; padding: 3px;
+    animation: shimmer 3s linear infinite, fadeInUp 0.9s 0.7s both;
+    display: inline-block; max-width: 520px; width: 100%;
+  }
+  .hero-card-inner {
+    background: #e6f1fb; border-radius: 14px;
+    padding: 1.5rem;
+    display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+  }
+  .hero-car-icon { font-size: 48px; color: #185fa5; animation: float 3s ease-in-out infinite; }
+  .hero-card-inner p { margin: 0; }
+  .hero-card-inner .fleet-label { font-size: 13px; color: #378add; font-weight: 600; }
+  .hero-card-inner .fleet-names { font-size: 15px; color: #0c447c; }
+
+  /* Course/Team banner */
+  .info-banner { display: grid; grid-template-columns: 1fr 1fr; animation: fadeInUp 0.9s 0.4s both; }
+  .info-box { padding: 1.5rem 2rem; text-align: center; }
+  .info-box i { font-size: 28px; color: rgba(255,255,255,0.7); margin-bottom: 8px; display: block; }
+  .info-box h2 { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .info-box p { font-size: 18px; color: #fff; font-weight: 500; }
+  .info-box.blue { background: #185fa5; }
+  .info-box.green { background: #0f6e56; }
+
+  /* Description */
+  .description { padding: 2rem; background: #f0f4f8; animation: fadeInUp 0.9s 0.5s both; }
+  .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .section-bar { width: 4px; height: 24px; border-radius: 2px; }
+  .section-bar.blue { background: #3582dc; }
+  .section-bar.green { background: #1d9e75; }
+  .section-bar.purple { background: #534ab7; }
+  .section-title h2 { font-size: 18px; font-weight: 600; color: #1a1a2e; }
+  .description-text {
+    font-size: 15px; color: #444; line-height: 1.8;
+    padding: 1.25rem;
+    background: #fff;
+    border-radius: 12px;
+    border-left: 4px solid #3582dc;
+  }
+
+  /* Members */
+  .members { padding: 2rem; animation: fadeInUp 0.9s 0.6s both; }
+  .members-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .member-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e0e8f0;
+    transition: all 0.2s;
+  }
+  .member-item:hover { background: rgba(53,130,220,0.06); transform: translateX(6px); }
+  .member-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .member-item span { font-size: 14px; color: #1a1a2e; }
+
+  /* Cars */
+  .cars { padding: 2rem; background: #f0f4f8; animation: fadeInUp 0.9s 0.8s both; }
+  .cars-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .cars-count { font-size: 13px; color: #666; }
+  .cars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+  .car-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e0e8f0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .car-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 48px rgba(0,0,0,0.14); }
+  .car-card.featured { border: 2px solid #185fa5; position: relative; }
+  .car-card-banner {
+    background: #185fa5; text-align: center;
+    font-size: 11px; color: #fff; padding: 3px 0; font-weight: 600;
+  }
+  .car-img-box {
+    height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .car-img-box img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .car-img-placeholder {
+    height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .car-img-placeholder i { font-size: 52px; }
+  .car-badge {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 500;
+  }
+  .car-body { padding: 14px; }
+  .car-body h3 { font-size: 15px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+  .car-price-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .car-price { font-size: 18px; font-weight: 600; }
+  .car-price-unit { font-size: 12px; color: #888; }
+  .car-tags { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .car-tag { font-size: 11px; padding: 3px 8px; border-radius: 8px; }
+  .book-btn {
+    width: 100%; padding: 9px;
+    color: #fff; border: none;
+    border-radius: 8px; font-size: 14px;
+    cursor: pointer; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .book-btn:hover { opacity: 0.88; transform: scale(1.03); }
+
+  /* Footer */
+  footer {
+    background: linear-gradient(135deg, #0d2c5e, #185fa5);
+    padding: 1.5rem 2rem; text-align: center;
+    animation: fadeInUp 0.9s 1.2s both;
+  }
+  .footer-inner { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
+  .footer-inner i { font-size: 18px; color: rgba(255,255,255,0.7); }
+  .footer-inner span { color: rgba(255,255,255,0.9); font-size: 14px; font-weight: 500; }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon"><i class="ti ti-car"></i></div>
+      <div>
+        <h1>TECH FAM</h1>
+        <p>Cloud Computing Project</p>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <span class="hero-badge">✦ Trusted since 2024</span>
+  <h2>Welcome to DriveEasy Car Rentals</h2>
+  <p>Your trusted partner for affordable and reliable car rentals.</p>
+  <div class="hero-card-wrap">
+    <div class="hero-card-inner">
+      <i class="ti ti-car hero-car-icon"></i>
+      <div>
+        <p class="fleet-label">Fleet preview</p>
+        <p class="fleet-names">Toyota · Honda · BMW</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="info-banner">
+  <div class="info-box blue">
+    <i class="ti ti-book"></i>
+    <h2>Course</h2>
+    <p>Cloud Computing</p>
+  </div>
+  <div class="info-box green">
+    <i class="ti ti-users"></i>
+    <h2>Team</h2>
+    <p>TECH FAM · 5 Members</p>
+  </div>
+</div>
+
+<section class="description">
+  <div class="section-title">
+    <div class="section-bar blue"></div>
+    <h2>Project description</h2>
+  </div>
+  <p class="description-text">
+    DriveEasy Car Rental Website is a simple and user-friendly web application
+    developed by TECH FAM for the Cloud Computing course. The website provides
+    information about car rental services, displays available vehicles for hire,
+    and allows customers to make bookings and contact the company. The project
+    demonstrates the use of HTML, CSS, and JavaScript in developing responsive
+    and interactive websites.
+  </p>
+</section>
+
+<section class="members">
+  <div class="section-title">
+    <div class="section-bar green"></div>
+    <h2>Group members</h2>
+  </div>
+  <div class="members-grid">
+    <div class="member-item">
+      <div class="member-avatar" style="background:#e6f1fb;color:#185fa5;">OL</div>
+      <span>Obed Larweh</span>
+    </div>
+    <div class="member-item">
+      <div class="member-avatar" style="background:#e1f5ee;color:#0f6e56;">KO</div>
+      <span>Kelvin Obeng Kyeremeh</span>
+    </div>
+    <div class="member-item">
+      <div class="member-avatar" style="background:#faeeda;color:#854f0b;">EA</div>
+      <span>Emmanuel Obeng Amoh</span>
+    </div>
+    <div class="member-item">
+      <div class="member-avatar" style="background:#fbeaf0;color:#993556;">AK</div>
+      <span>Anthony Kwao Ayitey</span>
+    </div>
+    <div class="member-item">
+      <div class="member-avatar" style="background:#eeedfe;color:#534ab7;">TJ</div>
+      <span>Tetteh Jacob Tuwor</span>
+    </div>
+  </div>
+</section>
+
+<section class="cars">
+  <div class="cars-header">
+    <div class="section-title" style="margin-bottom:0;">
+      <div class="section-bar purple"></div>
+      <h2>Available cars</h2>
+    </div>
+    <span class="cars-count">3 vehicles</span>
+  </div>
+  <div class="cars-grid">
+
+    <!-- Toyota Corolla -->
+    <div class="car-card">
+      <div class="car-img-placeholder" style="background:linear-gradient(135deg,#b5d4f4,#e6f1fb);">
+        <!-- Replace the line below with: <img src="images/360_F_742500551_Ae2dvu7igt9oyf09DxFEfBrXYhuLrq4w.jpg" alt="Toyota Corolla"> -->
+        <i class="ti ti-car" style="color:#185fa5;animation:float 3.5s ease-in-out infinite;"></i>
+        <span class="car-badge" style="background:#e6f1fb;color:#185fa5;">Economy</span>
+      </div>
+      <div class="car-body">
+        <h3>Toyota Corolla</h3>
+        <img src="Toyota Corolla.jpg" style="width:100%;height:auto;margin:8px 0;border-radius:8px;">
+        <div class="car-price-row">
+          <span class="car-price" style="color:#185fa5;">GHS 50,000,000</span>
+          <span class="car-price-unit">per day</span>
+        </div>
+        <div class="car-tags">
+          <span class="car-tag" style="background:#e6f1fb;color:#185fa5;">5 seats</span>
+          <span class="car-tag" style="background:#e1f5ee;color:#0f6e56;">Auto</span>
+        </div>
+        <button class="book-btn" style="background:#185fa5;">Book now &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Honda Civic (featured) -->
+    <div class="car-card featured">
+      <div class="car-card-banner">⭐ Most popular</div>
+      <div class="car-img-placeholder" style="background:linear-gradient(135deg,#9fe1cb,#e1f5ee);">
+        <!-- Replace the line below with: <img src="images/gravite-exterior-right-front-three-quarter-6.avif" alt="Honda Civic"> -->
+        <i class="ti ti-car-suv" style="font-size:52px;color:#0f6e56;animation:float 4s ease-in-out 0.5s infinite;"></i>
+      </div>
+      <div class="car-body">
+        <h3>Honda Civic</h3>
+        <img src="Honda Civic.jpg" alt="Honda Civic" style="width:100%;height:auto;margin:8px 0;border-radius:8px;">     
+        <div class="car-price-row">
+          <span class="car-price" style="color:#0f6e56;">GHS 21,000,000</span>
+          <span class="car-price-unit">per day</span>
+        </div>
+        <div class="car-tags">
+          <span class="car-tag" style="background:#e1f5ee;color:#0f6e56;">5 seats</span>
+          <span class="car-tag" style="background:#e6f1fb;color:#185fa5;">Fuel-eff.</span>
+        </div>
+        <button class="book-btn" style="background:#0f6e56;">Book now &rarr;</button>
+      </div>
+    </div>
+
+    <!-- BMW X5 -->
+    <div class="car-card">
+      <div class="car-img-placeholder" style="background:linear-gradient(135deg,#cecbf6,#eeedfe);">
+        <!-- Replace the line below with: <img src="images/BMW.avif" alt="BMW X5"> -->
+        <i class="ti ti-car" style="font-size:52px;color:#534ab7;animation:float 4.5s ease-in-out 1s infinite;"></i>
+        <span class="car-badge" style="background:#eeedfe;color:#534ab7;">Luxury</span>
+      </div>
+      <div class="car-body">
+        <h3>BMW X5</h3>
+        <img src="BMW X5.jpg" alt="BMW X5" style="width:100%;height:auto;margin:8px 0;border-radius:8px;">
+        <div class="car-price-row">
+          <span class="car-price" style="color:#534ab7;">GHS 234,000,000</span>
+          <span class="car-price-unit">per day</span>
+        </div>
+        <div class="car-tags">
+          <span class="car-tag" style="background:#eeedfe;color:#534ab7;">7 seats</span>
+          <span class="car-tag" style="background:#faeeda;color:#854f0b;">Premium</span>
+        </div>
+        <button class="book-btn" style="background:#534ab7;">Book now &rarr;</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <i class="ti ti-car"></i>
+    <span>TECH FAM</span>
+  </div>
+  <p>&copy; 2026 TECH FAM | Cloud Computing Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

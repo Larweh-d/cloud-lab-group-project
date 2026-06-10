@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – TECH FAM</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #f4f7fb; color: #1a1a2e; }
+
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes slideInLeft { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.04); } }
+  @keyframes float { 0%,100% { transform:translateY(0px); } 50% { transform:translateY(-8px); } }
+  @keyframes navSlide { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes popIn { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+  @keyframes shake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-4px);} 80%{transform:translateX(4px);} }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0d2c5e 0%, #185fa5 60%, #3582dc 100%);
+    padding: 1.5rem 2rem 1rem;
+    animation: navSlide 0.6s ease both;
+  }
+  .header-inner {
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 10px; animation: slideInLeft 0.7s ease both; }
+  .logo-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #3582dc; border: 2.5px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .logo-icon i { font-size: 22px; color: #fff; }
+  .logo-wrap h1 { font-size: 22px; font-weight: 600; color: #fff; letter-spacing: 1px; }
+  .logo-wrap p { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  nav { display: flex; gap: 8px; }
+  nav a {
+    color: #fff; text-decoration: none;
+    padding: 7px 18px; border-radius: 20px; font-size: 14px;
+    border: 1.5px solid rgba(255,255,255,0.3); transition: all 0.2s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+  nav a.active { background: rgba(255,255,255,0.2); }
+
+  /* Hero banner */
+  .page-hero {
+    background: linear-gradient(160deg, #e6f1fb 0%, #b5d4f4 50%, #eeedfe 100%);
+    padding: 2.5rem 2rem; text-align: center;
+    animation: fadeInUp 0.8s 0.2s both;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; top: -30px; left: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(53,130,220,0.1); animation: float 5s ease-in-out infinite;
+  }
+  .page-hero::after {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(83,74,183,0.1); animation: float 4s ease-in-out 1s infinite;
+  }
+  .page-hero-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #185fa5; margin: 0 auto 14px;
+    display: flex; align-items: center; justify-content: center;
+    animation: popIn 0.7s 0.4s both;
+  }
+  .page-hero-icon i { font-size: 30px; color: #fff; }
+  .page-hero h2 { font-size: 26px; font-weight: 600; color: #0c447c; margin-bottom: 6px; animation: fadeInUp 0.8s 0.5s both; }
+  .page-hero p { font-size: 15px; color: #378add; animation: fadeInUp 0.8s 0.6s both; }
+
+  /* Main layout */
+  .main-content {
+    max-width: 1000px; margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px;
+    animation: fadeInUp 0.9s 0.5s both;
+  }
+  @media (max-width: 680px) { .main-content { grid-template-columns: 1fr; } }
+
+  /* Booking form card */
+  .form-card {
+    background: #fff; border-radius: 16px;
+    border: 1px solid #e0e8f0;
+    overflow: hidden;
+  }
+  .form-card-header {
+    background: linear-gradient(135deg, #185fa5, #3582dc);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .form-card-header i { font-size: 22px; color: rgba(255,255,255,0.85); }
+  .form-card-header h2 { font-size: 17px; font-weight: 600; color: #fff; }
+  .form-body { padding: 1.5rem; }
+
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: #444; margin-bottom: 6px;
+  }
+  .form-group label i { font-size: 15px; vertical-align: -2px; margin-right: 5px; color: #3582dc; }
+  .form-group input,
+  .form-group select {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid #d0dcea; border-radius: 8px;
+    font-size: 14px; color: #1a1a2e;
+    background: #f8fbff; transition: all 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: #3582dc;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(53,130,220,0.12);
+  }
+  .form-group select { cursor: pointer; }
+
+  /* Car select cards */
+  .car-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 4px; }
+  .car-option {
+    border: 2px solid #e0e8f0; border-radius: 10px;
+    padding: 10px 6px; text-align: center; cursor: pointer;
+    transition: all 0.2s; background: #f8fbff;
+  }
+  .car-option:hover { border-color: #3582dc; background: #e6f1fb; }
+  .car-option.selected { border-color: #185fa5; background: #e6f1fb; }
+  .car-option i { font-size: 22px; display: block; margin-bottom: 4px; }
+  .car-option .car-name { font-size: 11px; font-weight: 600; color: #185fa5; }
+  .car-option .car-price { font-size: 10px; color: #666; }
+
+  .submit-btn {
+    width: 100%; padding: 12px;
+    background: linear-gradient(135deg, #185fa5, #3582dc);
+    color: #fff; border: none; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; margin-top: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(24,95,165,0.3); }
+  .submit-btn:active { transform: scale(0.98); }
+
+  #message {
+    margin-top: 12px; padding: 10px 14px;
+    border-radius: 8px; font-size: 14px; text-align: center;
+    display: none;
+  }
+  #message.success { background: #e1f5ee; color: #0f6e56; border: 1px solid #9fe1cb; display: block; animation: popIn 0.4s ease both; }
+  #message.error { background: #fcebeb; color: #a32d2d; border: 1px solid #f7c1c1; display: block; animation: shake 0.4s ease both; }
+
+  /* Contact info card */
+  .info-card {
+    background: #fff; border-radius: 16px;
+    border: 1px solid #e0e8f0; overflow: hidden;
+    align-self: start;
+  }
+  .info-card-header {
+    background: linear-gradient(135deg, #0f6e56, #1d9e75);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .info-card-header i { font-size: 22px; color: rgba(255,255,255,0.85); }
+  .info-card-header h2 { font-size: 17px; font-weight: 600; color: #fff; }
+  .info-body { padding: 1.25rem 1.5rem; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f4f8;
+    transition: all 0.2s;
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item:hover { padding-left: 6px; }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon i { font-size: 20px; }
+  .contact-label { font-size: 12px; color: #888; margin-bottom: 2px; }
+  .contact-value { font-size: 14px; font-weight: 600; color: #1a1a2e; }
+
+  /* Map placeholder */
+  .map-box {
+    margin-top: 1rem; border-radius: 10px;
+    background: linear-gradient(135deg, #e6f1fb, #e1f5ee);
+    height: 120px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px;
+    border: 1px dashed #b5d4f4;
+  }
+  .map-box i { font-size: 28px; color: #185fa5; animation: float 3s ease-in-out infinite; }
+  .map-box span { font-size: 12px; color: #378add; font-weight: 500; }
+
+  /* Footer */
+  footer {
+    background: linear-gradient(135deg, #0d2c5e, #185fa5);
+    padding: 1.5rem 2rem; text-align: center;
+    margin-top: 2rem;
+  }
+  .footer-inner { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; }
+  .footer-inner i { font-size: 18px; color: rgba(255,255,255,0.7); }
+  .footer-inner span { color: rgba(255,255,255,0.9); font-size: 14px; font-weight: 500; }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon"><i class="ti ti-car"></i></div>
+      <div>
+        <h1>TECH FAM</h1>
+        <p>Cloud Computing Project</p>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-icon"><i class="ti ti-send"></i></div>
+  <h2>Get in Touch</h2>
+  <p>Book a car or reach out — we're happy to help.</p>
+</section>
+
+<div class="main-content">
+
+  <!-- Booking Form -->
+  <div class="form-card">
+    <div class="form-card-header">
+      <i class="ti ti-car"></i>
+      <h2>Book a Car</h2>
+    </div>
+    <div class="form-body">
+
+      <div class="form-group">
+        <label><i class="ti ti-user"></i>Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Kwame Mensah" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="ti ti-mail"></i>Email Address</label>
+        <input type="email" id="email" placeholder="e.g. kwame@gmail.com" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="ti ti-calendar"></i>Pick-up Date</label>
+        <input type="date" id="date">
+      </div>
+
+      <div class="form-group">
+        <label><i class="ti ti-car"></i>Select Car</label>
+        <div class="car-options">
+          <div class="car-option" onclick="selectCar(this,'Toyota Corolla')">
+            <i class="ti ti-car" style="color:#185fa5;"></i>
+            <div class="car-name">Toyota Corolla</div>
+            <div class="car-price">GHS 500/day</div>
+          </div>
+          <div class="car-option" onclick="selectCar(this,'Honda Civic')">
+            <i class="ti ti-car-suv" style="color:#0f6e56;"></i>
+            <div class="car-name">Honda Civic</div>
+            <div class="car-price">GHS 600/day</div>
+          </div>
+          <div class="car-option" onclick="selectCar(this,'BMW X5')">
+            <i class="ti ti-car" style="color:#534ab7;"></i>
+            <div class="car-name">BMW X5</div>
+            <div class="car-price">GHS 1,200/day</div>
+          </div>
+        </div>
+        <input type="hidden" id="car" required>
+      </div>
+
+      <button class="submit-btn" onclick="submitBooking()">
+        <i class="ti ti-send"></i> Book Now
+      </button>
+
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <!-- Contact Info -->
+  <div class="info-card">
+    <div class="info-card-header">
+      <i class="ti ti-address-book"></i>
+      <h2>Contact Information</h2>
+    </div>
+    <div class="info-body">
+
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#e6f1fb;">
+          <i class="ti ti-mail" style="color:#185fa5;"></i>
+        </div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">info@driveeasy.com</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#e1f5ee;">
+          <i class="ti ti-phone" style="color:#0f6e56;"></i>
+        </div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+233 20 123 4567</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#eeedfe;">
+          <i class="ti ti-map-pin" style="color:#534ab7;"></i>
+        </div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Accra, Ghana</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon" style="background:#faeeda;">
+          <i class="ti ti-clock" style="color:#854f0b;"></i>
+        </div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">Mon – Sat, 8am – 6pm</div>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <i class="ti ti-map-2"></i>
+        <span>Accra, Greater Accra, Ghana</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <i class="ti ti-car"></i>
+    <span>TECH FAM</span>
+  </div>
+  <p>&copy; 2026 TECH FAM | Cloud Computing Project</p>
+</footer>
+
+<script>
+  let selectedCar = '';
+
+  function selectCar(el, name) {
+    document.querySelectorAll('.car-option').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedCar = name;
+    document.getElementById('car').value = name;
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('message');
+
+    if (!name || !email || !selectedCar) {
+      msg.className = 'error';
+      msg.textContent = '⚠️ Please fill in all fields and select a car.';
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      msg.className = 'error';
+      msg.textContent = '⚠️ Please enter a valid email address.';
+      return;
+    }
+
+    msg.className = 'success';
+    msg.textContent = '✅ Booking confirmed! We will contact you at ' + email + ' shortly.';
+
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('date').value = '';
+    document.getElementById('car').value = '';
+    document.querySelectorAll('.car-option').forEach(c => c.classList.remove('selected'));
+    selectedCar = '';
+  }
+</script>
+
+</body>
+</html>
